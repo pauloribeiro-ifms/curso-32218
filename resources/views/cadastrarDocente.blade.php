@@ -26,10 +26,10 @@
                         <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="navbar-nav">
                             <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">Professor</a>
+                            <a class="nav-link active" aria-current="page" href="{{ route('cadastrarDocente') }}">Professor</a>
                             </li>
                             <li class="nav-item">
-                            <a class="nav-link" href="#">Disciplina</a>
+                            <a class="nav-link" href="{{ route('cadastrarDisciplina') }}">Disciplina</a>
                             </li>
                             
                             
@@ -49,20 +49,21 @@
                     </div>
                     <div class="card-body">
                         <div class="offset-2 col-8">
-                            <form>
+                            <form action="{{ route('salvarDocente') }}" method="POST">
+                                @csrf
                                 <div class="mb-3">
                                     <label for="nome" class="form-label">Nome</label>
-                                    <input type="text" name="nome" class="form-control" id="nome" >  
+                                    <input type="text" name="nome" class="form-control" required id="nome" >  
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="email" class="form-label">E-mail</label>
-                                    <input type="email" name="email" class="form-control" id="email" >  
+                                    <input type="email" name="email" class="form-control" required id="email" >  
                                 </div>
 
                                 <div class="mb-3">
                                     <label for="departamento" class="form-label">Departamento</label>
-                                    <input type="text" name="departamento" class="form-control" id="departamento" >  
+                                    <input type="text" name="departamento" required class="form-control" id="departamento" >  
                                 </div>
 
                                 <button type="submit" class="btn btn-success">Salvar</button>
@@ -76,7 +77,7 @@
     </section>
     <section id="rodape" class="container">
         <div class="row">
-            <div class="col-12">
+            <div class="col-12 mt-4" style="background-color:#3FA14C; height: 70px;" >
             </div>
         </div>
     </section>
